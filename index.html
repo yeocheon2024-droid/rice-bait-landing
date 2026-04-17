@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>지구상회 — 쌀 도매가 직배송</title>
+<meta name="description" content="수도권 식당·도시락·급식업체 전용. 사업자번호만 있으면 30초 만에 쌀 도매 견적. 새벽/오전 배송." />
+
+<!-- Pretendard (한글) + Inter (숫자/영문) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,1,0&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        primary: '#8CC63F',
+        'primary-dark': '#7AB335',
+        'primary-light': '#D9F99D',
+      },
+      fontFamily: {
+        sans: ['Pretendard Variable', 'Pretendard', 'Inter', 'sans-serif'],
+        num: ['Inter', 'Pretendard Variable', 'sans-serif'],
+      },
+      borderRadius: {
+        DEFAULT: '0.5rem',
+        lg: '0.75rem',
+        xl: '1rem',
+      },
+    },
+  },
+};
+</script>
+
+<style>
+  body { font-family: 'Pretendard Variable', Pretendard, Inter, sans-serif; }
+  .num { font-family: 'Inter', 'Pretendard Variable', sans-serif; font-feature-settings: 'tnum'; }
+  .material-symbols-outlined { font-variation-settings: 'FILL' 1, 'wght' 500; }
+  .step-hidden { display: none; }
+  .progress-bar { transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+  .scroll-snap-x { scroll-snap-type: x mandatory; }
+  .scroll-snap-x > * { scroll-snap-align: start; }
+  /* 견적 폼 입력 */
+  .field { @apply w-full border-0 border-b-2 border-zinc-200 focus:border-primary focus:ring-0 px-0 py-3 text-base text-zinc-900 bg-transparent transition-colors; }
+  .label-fixed { @apply block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1; }
+</style>
+</head>
+
+<body class="bg-white text-zinc-900 antialiased min-h-screen flex flex-col">
+
+<!-- ─────────────────────────────────────────── HEADER ─────────────────────────────────────────── -->
+<header class="bg-white/95 backdrop-blur-md w-full z-50 sticky top-0 border-b border-zinc-100 shadow-sm">
+  <div class="max-w-7xl mx-auto w-full flex justify-between items-center px-4 md:px-6 py-3 md:py-4">
+    <a href="/" class="flex items-center gap-2 md:gap-3">
+      <img src="public/logo.png" alt="지구상회" class="h-9 md:h-11 w-auto" />
+      <span class="text-lg md:text-xl font-bold tracking-tight text-zinc-900">지구상회</span>
+    </a>
+    <div class="flex items-center gap-4 md:gap-6">
+      <a href="#" id="kakaoBtnTop" class="hidden md:inline-flex items-center gap-1.5 text-zinc-600 hover:text-zinc-900 text-sm font-medium transition-colors">
+        <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+        카카오톡 상담
+      </a>
+      <a href="tel:1566-1521" class="inline-flex items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition-colors">
+        <span class="material-symbols-outlined text-[18px]">call</span>
+        <span class="num">1566-1521</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-grow">
+
+<!-- ─────────────────────────────────────────── HERO ─────────────────────────────────────────── -->
+<section class="relative bg-white overflow-hidden">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-12 md:py-20 lg:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center">
+
+    <!-- 좌측 카피 -->
+    <div class="lg:col-span-6 z-10">
+      <div class="text-sm font-semibold text-primary-dark mb-5">수도권 식당 · 도시락 · 급식업체 전용</div>
+      <h1 class="font-extrabold text-4xl md:text-5xl lg:text-6xl leading-[1.15] tracking-tight text-zinc-900 mb-6">
+        쌀 가격, <br />
+        <span class="text-primary">더는 비싸게 사지 마세요.</span>
+      </h1>
+      <p class="text-base md:text-lg text-zinc-500 mb-10 leading-relaxed max-w-xl">
+        21년 경력의 정미소 직거래로<br />
+        <span class="font-semibold text-zinc-700">사업자번호 한 번이면 도매 견적</span>을 받아보실 수 있습니다.
+      </p>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
+        <a href="#quoteForm" class="inline-flex justify-center items-center gap-2 bg-primary hover:bg-primary-dark text-white px-7 py-4 rounded-lg font-semibold text-base transition-colors">
+          견적 요청하기
+          <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+        </a>
+        <a href="products.html" target="_blank" class="inline-flex justify-center sm:justify-start items-center gap-1 text-zinc-700 hover:text-primary-dark font-semibold text-base transition-colors">
+          취급 품목 보기
+          <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- 우측 미끼 가격 카드 -->
+    <div class="lg:col-span-6 relative">
+      <div class="flex items-baseline justify-between mb-3 px-1">
+        <div class="text-sm font-semibold text-zinc-700">도매 견적가 안내</div>
+        <div class="text-xs text-zinc-400">수도권 배송 포함</div>
+      </div>
+      <div id="baitCards" class="flex lg:grid lg:grid-cols-2 gap-3 overflow-x-auto lg:overflow-visible scroll-snap-x pb-2 -mx-4 px-4 lg:mx-0 lg:px-0">
+        <!-- JS injected -->
+      </div>
+      <p class="text-xs text-zinc-400 mt-3 px-1">부가세 별도 · 수량 / 배송지에 따라 변동될 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── 신뢰 통계 띠 (NEW) ─────────────────────────────────────────── -->
+<section class="bg-white border-y border-zinc-100">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-10 md:py-12">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-y-6 gap-x-4">
+      <div class="text-center md:text-left md:border-l-2 md:border-primary md:pl-5">
+        <div class="num text-3xl md:text-4xl font-extrabold text-zinc-900 leading-none">1,200<span class="text-base font-bold text-zinc-500 ml-0.5">개</span></div>
+        <div class="text-xs md:text-sm text-zinc-500 font-medium mt-2">거래 사업장</div>
+      </div>
+      <div class="text-center md:text-left md:border-l-2 md:border-primary md:pl-5">
+        <div class="num text-3xl md:text-4xl font-extrabold text-zinc-900 leading-none">21<span class="text-base font-bold text-zinc-500 ml-0.5">년</span></div>
+        <div class="text-xs md:text-sm text-zinc-500 font-medium mt-2">업력 · 정미소 직거래</div>
+      </div>
+      <div class="text-center md:text-left md:border-l-2 md:border-primary md:pl-5">
+        <div class="text-3xl md:text-4xl font-extrabold text-zinc-900 leading-none">수도권</div>
+        <div class="text-xs md:text-sm text-zinc-500 font-medium mt-2">서울 · 경기 · 인천 직배송</div>
+      </div>
+      <div class="text-center md:text-left md:border-l-2 md:border-primary md:pl-5">
+        <div class="text-3xl md:text-4xl font-extrabold text-zinc-900 leading-none">새벽<span class="text-zinc-400">/</span>오전</div>
+        <div class="text-xs md:text-sm text-zinc-500 font-medium mt-2">희망 시간대 배송</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── 배송 안내 ─────────────────────────────────────────── -->
+<section class="bg-zinc-50 border-b border-zinc-100">
+  <div class="max-w-7xl mx-auto px-4 md:px-6 py-14 md:py-20">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+      <!-- 수도권 SVG 일러스트 -->
+      <div class="lg:col-span-5 flex justify-center">
+        <svg viewBox="0 0 360 320" class="w-full max-w-sm" xmlns="http://www.w3.org/2000/svg">
+          <!-- 경기도 (외곽) -->
+          <path d="M60 70 Q90 40 160 45 Q240 35 300 75 Q330 130 320 200 Q300 270 220 285 Q140 295 80 250 Q40 200 60 70 Z" fill="#D9F99D" stroke="#8CC63F" stroke-width="2" />
+          <text x="270" y="100" font-size="14" fill="#65A30D" font-weight="700">경기도</text>
+          <!-- 인천 (좌측) -->
+          <path d="M55 150 Q40 175 50 210 Q70 230 105 220 Q115 195 100 165 Q80 145 55 150 Z" fill="#BAE6FD" stroke="#0EA5E9" stroke-width="2" />
+          <text x="60" y="195" font-size="13" fill="#0369A1" font-weight="700">인천</text>
+          <!-- 서울 (중심) -->
+          <ellipse cx="195" cy="160" rx="55" ry="42" fill="#FDE68A" stroke="#F59E0B" stroke-width="2" />
+          <text x="178" y="166" font-size="14" fill="#92400E" font-weight="800">서울</text>
+          <!-- 트럭 아이콘 -->
+          <g transform="translate(160, 240)">
+            <rect x="0" y="0" width="55" height="22" rx="3" fill="#fff" stroke="#52525B" stroke-width="1.5" />
+            <rect x="55" y="6" width="20" height="16" rx="2" fill="#fff" stroke="#52525B" stroke-width="1.5" />
+            <circle cx="15" cy="26" r="5" fill="#27272A" />
+            <circle cx="65" cy="26" r="5" fill="#27272A" />
+            <text x="6" y="15" font-size="9" fill="#52525B" font-weight="700">지구상회</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 텍스트 + 배송시간 -->
+      <div class="lg:col-span-7">
+        <div class="text-sm font-semibold text-primary-dark mb-3">배송 안내</div>
+        <h2 class="font-extrabold text-3xl md:text-4xl text-zinc-900 mb-5 tracking-tight leading-tight">
+          서울 · 경기 · 인천<br />
+          새벽 또는 오전에 배송해 드립니다.
+        </h2>
+        <p class="text-zinc-600 text-base md:text-lg leading-relaxed mb-8">
+          정미소 → 창고 → 매장으로 이어지는 직배송 시스템.<br />
+          중간 마진 없이 도매가 그대로 받아보실 수 있습니다.
+        </p>
+        <div class="grid grid-cols-2 gap-3 max-w-md">
+          <div class="bg-white border border-zinc-200 rounded-lg p-5">
+            <div class="text-xl mb-1">🌅</div>
+            <div class="font-bold text-zinc-900 text-base">새벽 배송</div>
+            <div class="text-xs text-zinc-500 mt-1">매장 오픈 전 입고</div>
+          </div>
+          <div class="bg-white border border-zinc-200 rounded-lg p-5">
+            <div class="text-xl mb-1">☀️</div>
+            <div class="font-bold text-zinc-900 text-base">오전 배송</div>
+            <div class="text-xs text-zinc-500 mt-1">11시 이전 도착</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─────────────────────────────────────────── 견적 폼 ─────────────────────────────────────────── -->
+<section id="quoteForm" class="bg-white py-16 md:py-24">
+  <div class="max-w-5xl mx-auto px-4 md:px-6">
+
+    <div class="text-center mb-12">
+      <div class="text-sm font-semibold text-primary-dark mb-3">견적 요청</div>
+      <h2 class="font-extrabold text-3xl md:text-4xl text-zinc-900 tracking-tight">
+        간단한 정보를 입력해 주세요.
+      </h2>
+      <p class="text-zinc-500 mt-3 text-base md:text-lg">담당자가 24시간 이내에 견적을 안내해 드립니다.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+
+      <!-- 좌측: sticky 미끼 가격 (이탈 방지 — 폼 옆에 항상) -->
+      <aside class="lg:col-span-4 order-2 lg:order-1">
+        <div class="lg:sticky lg:top-24">
+          <div class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-2">오늘의 견적가</div>
+          <div id="baitMini" class="space-y-2">
+            <!-- JS injected -->
+          </div>
+          <div class="bg-primary-light/40 border border-primary/20 rounded-lg p-4 mt-4">
+            <div class="text-xs font-bold text-zinc-700 uppercase tracking-wider mb-1">📞 전화 문의</div>
+            <a href="tel:1566-1521" class="num text-2xl font-extrabold text-primary-dark hover:underline">1566-1521</a>
+            <div class="text-xs text-zinc-500 mt-1">평일 09:00 ~ 18:00</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 우측: 폼 (3-step) -->
+      <div class="lg:col-span-8 order-1 lg:order-2">
+
+        <!-- 진행률 바 -->
+        <div class="mb-8">
+          <div class="flex justify-between text-xs font-semibold text-zinc-500 mb-2">
+            <span id="stepLabel">1단계 · 사업자번호</span>
+            <span><span id="stepNum">1</span> / 3</span>
+          </div>
+          <div class="w-full h-2 bg-zinc-100 rounded-full overflow-hidden">
+            <div id="progressBar" class="progress-bar h-full bg-primary rounded-full" style="width: 33.33%"></div>
+          </div>
+        </div>
+
+        <!-- ============= STEP 1: 사업자번호 ============= -->
+        <div id="step1" class="bg-white border border-zinc-200 rounded-2xl p-6 md:p-10">
+          <h3 class="text-xl md:text-2xl font-bold text-zinc-900 mb-2">사업자번호 입력</h3>
+          <p class="text-sm text-zinc-500 mb-8">10자리 입력 후 [확인]을 눌러주세요.</p>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input id="bizNo" type="tel" inputmode="numeric" autocomplete="off" placeholder="000-00-00000" maxlength="12"
+              class="num field text-2xl tracking-widest font-bold text-center sm:text-left flex-1" />
+            <button id="bizCheckBtn" type="button" class="bg-zinc-900 hover:bg-zinc-800 text-white px-7 py-4 rounded-xl font-bold text-base whitespace-nowrap transition-colors">
+              확인
+            </button>
+          </div>
+
+          <!-- 검증 결과 영역 -->
+          <div id="bizResult" class="mt-6 hidden"></div>
+
+          <!-- 안내 문구 -->
+          <p class="text-xs text-zinc-400 mt-8 leading-relaxed">
+            ※ 사업자번호는 견적 발송 용도로만 사용되며 외부에 공개되지 않습니다.
+          </p>
+        </div>
+
+        <!-- ============= STEP 2: 품목/수량 ============= -->
+        <div id="step2" class="step-hidden bg-white border border-zinc-200 rounded-2xl p-6 md:p-10">
+          <h3 class="text-xl md:text-2xl font-bold text-zinc-900 mb-2">필요한 품목과 수량</h3>
+          <p class="text-sm text-zinc-500 mb-8">한 개 이상 선택해주세요. <a href="products.html" target="_blank" class="text-primary font-semibold underline underline-offset-2">전체 취급품목 보기 →</a></p>
+
+          <div id="itemList" class="space-y-3 mb-8">
+            <!-- JS injected -->
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row gap-3 justify-between">
+            <button type="button" data-prev="1" class="btn-prev text-zinc-500 hover:text-zinc-900 px-4 py-3 font-semibold text-sm">← 이전</button>
+            <button type="button" data-next="3" class="btn-next bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-bold text-base transition-colors">
+              다음 단계
+            </button>
+          </div>
+        </div>
+
+        <!-- ============= STEP 3: 배송지/시간/연락처 ============= -->
+        <div id="step3" class="step-hidden bg-white border border-zinc-200 rounded-2xl p-6 md:p-10">
+          <h3 class="text-xl md:text-2xl font-bold text-zinc-900 mb-2">배송 정보 + 연락처</h3>
+          <p class="text-sm text-zinc-500 mb-8">담당자가 24시간 내에 연락드립니다.</p>
+
+          <div class="space-y-8">
+            <div>
+              <label class="label-fixed">배송 지역</label>
+              <div class="grid grid-cols-3 gap-2">
+                <label class="region-radio cursor-pointer">
+                  <input type="radio" name="region" value="서울" class="hidden peer" />
+                  <div class="border-2 border-zinc-200 rounded-lg py-3 text-center font-semibold text-sm peer-checked:border-primary peer-checked:bg-primary-light/40 peer-checked:text-primary-dark transition-all">서울</div>
+                </label>
+                <label class="region-radio cursor-pointer">
+                  <input type="radio" name="region" value="경기" class="hidden peer" />
+                  <div class="border-2 border-zinc-200 rounded-lg py-3 text-center font-semibold text-sm peer-checked:border-primary peer-checked:bg-primary-light/40 peer-checked:text-primary-dark transition-all">경기</div>
+                </label>
+                <label class="region-radio cursor-pointer">
+                  <input type="radio" name="region" value="인천" class="hidden peer" />
+                  <div class="border-2 border-zinc-200 rounded-lg py-3 text-center font-semibold text-sm peer-checked:border-primary peer-checked:bg-primary-light/40 peer-checked:text-primary-dark transition-all">인천</div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="address" class="label-fixed">상세 주소</label>
+              <input id="address" type="text" placeholder="시/구/동 + 상세주소" class="field" />
+            </div>
+
+            <div>
+              <label class="label-fixed">희망 배송 시간</label>
+              <div class="grid grid-cols-2 gap-2">
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryTime" value="새벽" class="hidden peer" />
+                  <div class="border-2 border-zinc-200 rounded-lg py-4 text-center font-semibold peer-checked:border-primary peer-checked:bg-primary-light/40 peer-checked:text-primary-dark transition-all">
+                    🌅 새벽 배송
+                  </div>
+                </label>
+                <label class="cursor-pointer">
+                  <input type="radio" name="deliveryTime" value="오전" class="hidden peer" />
+                  <div class="border-2 border-zinc-200 rounded-lg py-4 text-center font-semibold peer-checked:border-primary peer-checked:bg-primary-light/40 peer-checked:text-primary-dark transition-all">
+                    ☀️ 오전 배송
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="phone" class="label-fixed">담당자 휴대폰 ✱</label>
+              <input id="phone" type="tel" inputmode="numeric" placeholder="010-0000-0000" maxlength="13" class="num field text-lg" />
+            </div>
+
+            <div>
+              <label for="memo" class="label-fixed">메모 (선택)</label>
+              <textarea id="memo" rows="2" placeholder="배송 시 참고 사항 등" class="field resize-none"></textarea>
+            </div>
+
+            <!-- honeypot (스팸 방지) -->
+            <input type="text" name="website" autocomplete="off" tabindex="-1" class="hidden" aria-hidden="true" />
+          </div>
+
+          <div class="flex flex-col-reverse sm:flex-row gap-3 justify-between mt-10">
+            <button type="button" data-prev="2" class="btn-prev text-zinc-500 hover:text-zinc-900 px-4 py-3 font-semibold text-sm">← 이전</button>
+            <button id="submitBtn" type="button" class="bg-primary hover:bg-primary-dark text-white px-8 py-4 rounded-xl font-bold text-base shadow-lg shadow-primary/20 transition-all">
+              견적 요청하기 →
+            </button>
+          </div>
+        </div>
+
+        <!-- ============= 제출 후 컨펌 ============= -->
+        <div id="stepDone" class="step-hidden bg-white border-2 border-primary/40 rounded-2xl p-8 md:p-12 text-center">
+          <div class="inline-flex items-center justify-center w-16 h-16 bg-primary-light rounded-full mb-6">
+            <span class="material-symbols-outlined text-primary-dark text-[40px]">check_circle</span>
+          </div>
+          <h3 class="text-2xl md:text-3xl font-extrabold text-zinc-900 mb-3">견적 요청이 접수됐습니다</h3>
+          <p class="text-zinc-600 mb-8 leading-relaxed">
+            <strong class="text-primary-dark">24시간 내</strong>에 담당자가 연락드립니다.<br />
+            빠른 상담을 원하시면 카톡 또는 전화로 문의 부탁드려요.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-3 justify-center">
+            <a href="#" id="kakaoBtnDone" class="inline-flex justify-center items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-zinc-900 px-7 py-4 rounded-xl font-bold text-base transition-colors">
+              <span class="material-symbols-outlined">chat_bubble</span>
+              카카오톡 채널 추가
+            </a>
+            <a href="tel:1566-1521" class="inline-flex justify-center items-center gap-2 bg-zinc-900 hover:bg-zinc-800 text-white px-7 py-4 rounded-xl font-bold text-base transition-colors">
+              <span class="material-symbols-outlined">call</span>
+              <span class="num">1566-1521</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ─────────────────────────────────────────── FOOTER ─────────────────────────────────────────── -->
+<footer class="bg-zinc-50 border-t border-zinc-200/60 py-12 md:py-16">
+  <div class="max-w-7xl mx-auto px-4 md:px-6">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <img src="public/logo.png" alt="지구상회" class="h-9 w-auto" />
+          <span class="font-bold text-lg text-zinc-900">지구상회</span>
+        </div>
+        <p class="text-sm text-zinc-500 leading-relaxed">
+          수도권 식당·도시락·급식업체 전용 쌀 도매 직배송<br />
+          대표번호 <a href="tel:1566-1521" class="num text-zinc-700 font-semibold hover:text-primary">1566-1521</a> · 평일 09:00 ~ 18:00
+        </p>
+      </div>
+      <div class="flex flex-col md:items-end justify-center gap-3">
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium">
+          <a href="products.html" class="text-zinc-500 hover:text-primary transition-colors">취급품목</a>
+          <a href="#quoteForm" class="text-zinc-500 hover:text-primary transition-colors">견적 요청</a>
+          <a href="#" class="text-zinc-500 hover:text-zinc-900 transition-colors">개인정보처리방침</a>
+        </nav>
+        <p class="text-xs text-zinc-400 mt-2">© 2026 지구상회. All rights reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─────────────────────────────────────────── 모바일 sticky CTA ─────────────────────────────────────────── -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 bg-white border-t border-zinc-200 px-3 py-2.5 z-40 grid grid-cols-2 gap-2">
+  <a href="#" class="flex items-center justify-center gap-1.5 bg-white border border-zinc-300 text-zinc-700 px-3 py-3 rounded-lg font-semibold text-sm">
+    <span class="material-symbols-outlined text-[18px]">chat_bubble</span> 카카오톡
+  </a>
+  <a href="tel:1566-1521" class="flex items-center justify-center gap-1.5 bg-zinc-900 text-white px-3 py-3 rounded-lg font-semibold text-sm">
+    <span class="material-symbols-outlined text-[18px]">call</span> <span class="num">1566-1521</span>
+  </a>
+</div>
+<div class="md:hidden h-20"></div><!-- 모바일 sticky 공간 확보 -->
+
+<!-- ═══════════════════════════════════════════════ JS ═══════════════════════════════════════════════ -->
+<script>
+// ─── Mock 데이터 (Phase 3에서 Supabase로 교체) ───
+const baitProducts = [
+  { id: 'rice-shindongjin', name: '신동진쌀', spec: '20kg', unit: '포대', price: 53900 },
+  { id: 'rice-odae',        name: '오대쌀',   spec: '20kg', unit: '포대', price: 56800 },
+  { id: 'rice-chapssal',    name: '찹쌀',     spec: '10kg', unit: '포대', price: 32500 },
+  { id: 'rice-goldenqueen', name: '골든퀸',   spec: '20kg', unit: '포대', price: 61000 },
+];
+
+const fmt = n => n.toLocaleString('ko-KR');
+
+// ─── 미끼 가격 카드 (히어로) ───
+function renderBaitCards() {
+  const target = document.getElementById('baitCards');
+  target.innerHTML = baitProducts.map(p => `
+    <div class="min-w-[220px] lg:min-w-0 bg-white border border-zinc-200 hover:border-zinc-300 rounded-lg p-5 transition-colors">
+      <div class="text-xs text-zinc-500 font-medium mb-1">${p.spec} · ${p.unit}</div>
+      <div class="font-bold text-zinc-900 text-base mb-4">${p.name}</div>
+      <div class="num text-2xl md:text-3xl font-extrabold text-zinc-900 leading-none">
+        ${fmt(p.price)}<span class="text-sm text-zinc-400 font-semibold ml-0.5">원</span>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ─── 미끼 가격 mini (폼 사이드) ───
+function renderBaitMini() {
+  const target = document.getElementById('baitMini');
+  target.innerHTML = baitProducts.slice(0, 3).map(p => `
+    <div class="bg-zinc-50 rounded-lg p-3 flex justify-between items-center">
+      <div>
+        <div class="text-xs text-zinc-500">${p.spec}</div>
+        <div class="font-semibold text-sm text-zinc-900">${p.name}</div>
+      </div>
+      <div class="num font-bold text-primary-dark">${fmt(p.price)}<span class="text-xs">원</span></div>
+    </div>
+  `).join('');
+}
+
+// ─── 품목 체크박스 (Step 2) ───
+function renderItemList() {
+  const target = document.getElementById('itemList');
+  target.innerHTML = baitProducts.map(p => `
+    <label class="block border-2 border-zinc-200 hover:border-zinc-300 rounded-xl p-4 cursor-pointer transition-all has-[:checked]:border-primary has-[:checked]:bg-primary-light/30">
+      <div class="flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1">
+          <input type="checkbox" data-item="${p.name} ${p.spec}" class="w-5 h-5 text-primary rounded border-zinc-300 focus:ring-primary item-check" />
+          <div>
+            <div class="font-bold text-zinc-900">${p.name}</div>
+            <div class="text-xs text-zinc-500">${p.spec} · ${p.unit} · <span class="num text-primary-dark font-semibold">${fmt(p.price)}원</span></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 qty-wrap" style="display:none">
+          <input type="number" min="1" value="1" data-qty="${p.name}" class="num w-16 text-center border border-zinc-300 rounded-md px-2 py-1.5 text-sm" />
+          <span class="text-xs text-zinc-500">${p.unit}</span>
+        </div>
+      </div>
+    </label>
+  `).join('');
+
+  target.querySelectorAll('.item-check').forEach(cb => {
+    cb.addEventListener('change', e => {
+      const wrap = e.target.closest('label').querySelector('.qty-wrap');
+      wrap.style.display = e.target.checked ? 'flex' : 'none';
+    });
+  });
+}
+
+// ─── Step 전환 ───
+const steps = ['step1', 'step2', 'step3'];
+const stepLabels = ['1단계 · 사업자번호', '2단계 · 품목 선택', '3단계 · 배송 정보'];
+let currentStep = 1;
+
+function goToStep(n) {
+  steps.forEach((id, i) => {
+    document.getElementById(id).classList.toggle('step-hidden', i + 1 !== n);
+  });
+  document.getElementById('progressBar').style.width = `${(n / 3) * 100}%`;
+  document.getElementById('stepNum').textContent = n;
+  document.getElementById('stepLabel').textContent = stepLabels[n - 1];
+  currentStep = n;
+  document.getElementById('quoteForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // sessionStorage
+  sessionStorage.setItem('riceBait_step', n);
+}
+
+document.querySelectorAll('.btn-prev').forEach(btn => {
+  btn.addEventListener('click', () => goToStep(parseInt(btn.dataset.prev)));
+});
+document.querySelectorAll('.btn-next').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // Step 2 → 3 검증: 최소 1개 품목 체크
+    if (currentStep === 2) {
+      const checked = document.querySelectorAll('.item-check:checked').length;
+      if (checked === 0) {
+        alert('최소 1개 이상의 품목을 선택해주세요.');
+        return;
+      }
+    }
+    goToStep(parseInt(btn.dataset.next));
+  });
+});
+
+// ─── 사업자번호 자동 포맷 + 검증 ───
+const bizNoInput = document.getElementById('bizNo');
+bizNoInput.addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 10);
+  if (v.length >= 6) v = `${v.slice(0,3)}-${v.slice(3,5)}-${v.slice(5)}`;
+  else if (v.length >= 4) v = `${v.slice(0,3)}-${v.slice(3)}`;
+  e.target.value = v;
+});
+
+document.getElementById('bizCheckBtn').addEventListener('click', () => {
+  const raw = bizNoInput.value.replace(/\D/g, '');
+  const result = document.getElementById('bizResult');
+  if (raw.length !== 10) {
+    result.innerHTML = `<div class="bg-red-50 border border-red-200 text-red-700 rounded-lg p-4 text-sm">사업자번호 10자리를 정확히 입력해주세요.</div>`;
+    result.classList.remove('hidden');
+    return;
+  }
+  // Phase 4에서 실제 API 연동. 지금은 mock으로 통과 처리
+  result.innerHTML = `
+    <div class="bg-primary-light/40 border border-primary/30 rounded-lg p-4">
+      <div class="flex items-start gap-3">
+        <span class="material-symbols-outlined text-primary-dark">verified</span>
+        <div class="flex-1">
+          <div class="font-bold text-zinc-900">확인되었습니다 <span class="text-xs text-primary-dark ml-1">(검증은 Phase 4에서 실연동)</span></div>
+          <div class="text-sm text-zinc-600 mt-1">사업자번호 <span class="num font-semibold">${bizNoInput.value}</span></div>
+        </div>
+      </div>
+      <button type="button" id="step1Next" class="mt-4 w-full bg-primary hover:bg-primary-dark text-white py-3 rounded-lg font-bold transition-colors">맞습니다 · 다음 단계 →</button>
+    </div>
+  `;
+  result.classList.remove('hidden');
+  document.getElementById('step1Next').addEventListener('click', () => goToStep(2));
+  sessionStorage.setItem('riceBait_bizNo', bizNoInput.value);
+});
+
+// ─── 휴대폰 자동 포맷 ───
+document.getElementById('phone').addEventListener('input', e => {
+  let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+  if (v.length >= 8) v = `${v.slice(0,3)}-${v.slice(3,7)}-${v.slice(7)}`;
+  else if (v.length >= 4) v = `${v.slice(0,3)}-${v.slice(3)}`;
+  e.target.value = v;
+});
+
+// ─── 제출 (mock) ───
+document.getElementById('submitBtn').addEventListener('click', () => {
+  // 검증
+  const region = document.querySelector('input[name="region"]:checked');
+  const time = document.querySelector('input[name="deliveryTime"]:checked');
+  const address = document.getElementById('address').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  if (!region) return alert('배송 지역을 선택해주세요.');
+  if (!address) return alert('상세 주소를 입력해주세요.');
+  if (!time) return alert('희망 배송 시간을 선택해주세요.');
+  if (phone.replace(/\D/g, '').length < 10) return alert('담당자 휴대폰 번호를 정확히 입력해주세요.');
+
+  // honeypot
+  if (document.querySelector('input[name="website"]').value) return; // 봇 차단
+
+  // Phase 6에서 fetch('/api/submit-quote') 로 교체
+  console.log('[Phase 2 mock 제출]', {
+    bizNo: bizNoInput.value,
+    items: [...document.querySelectorAll('.item-check:checked')].map(cb => ({
+      name: cb.dataset.item,
+      qty: cb.closest('label').querySelector('input[type=number]')?.value,
+    })),
+    region: region.value,
+    address, time: time.value, phone,
+    memo: document.getElementById('memo').value,
+  });
+
+  // 컨펌 화면
+  steps.forEach(id => document.getElementById(id).classList.add('step-hidden'));
+  document.getElementById('stepDone').classList.remove('step-hidden');
+  document.getElementById('progressBar').style.width = '100%';
+  document.getElementById('stepNum').textContent = '✓';
+  document.getElementById('stepLabel').textContent = '완료';
+  sessionStorage.clear();
+  document.getElementById('quoteForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+// ─── 카톡 채널 placeholder ───
+['kakaoBtnTop', 'kakaoBtnDone'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('click', e => {
+    e.preventDefault();
+    alert('카카오톡 채널 준비 중입니다.\n전화 1566-1521로 문의 부탁드려요.');
+  });
+});
+
+// ─── 초기화 ───
+renderBaitCards();
+renderBaitMini();
+renderItemList();
+</script>
+
+</body>
+</html>
