@@ -49,6 +49,34 @@ tailwind.config = {
   .field { @apply w-full border-0 border-b-2 border-zinc-200 focus:border-primary focus:ring-0 px-0 py-3 text-base text-zinc-900 bg-transparent transition-colors; }
   .label-fixed { @apply block text-xs font-semibold uppercase tracking-wider text-zinc-500 mb-1; }
 </style>
+<style id="wanted-sans-typography">
+  @font-face {
+    font-family: 'Allinone Wanted Sans'; font-style: normal;
+    font-weight: 100 1000; font-display: swap;
+    src: url('public/fonts/WantedSansVariable.ttf') format('truetype');
+  }
+  body, body * {
+    font-family: 'Allinone Wanted Sans', 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif !important;
+  }
+  body { line-height: 1.7; }
+  h1, h2, h3, h4, .cat-ko, .bait-name, .step-title, .done-title {
+    word-break: keep-all; overflow-wrap: break-word; letter-spacing: -0.025em;
+  }
+  h1, h2, h3, h4 { font-weight: 700; }
+  .slide h2 { font-weight: 700; line-height: 1.2; letter-spacing: -0.035em; }
+  .slide .subtitle { line-height: 1.7; font-weight: 500; }
+  .section h2, #delivery .dlv-head-simple h2 { line-height: 1.35; font-weight: 700; }
+  .nav ul a, .btn, .b, .btn-submit, button { font-weight: 600; }
+  input, textarea, select { line-height: 1.6; font-weight: 400; }
+  .bait-price, .floating-phone-number { font-weight: 700; }
+  .bait-price, .form-input.mono, .floating-phone-number { font-variant-numeric: lining-nums tabular-nums; }
+  .section-sub, .done-desc, .consent-text, .dlv-sub, .facts-note { line-height: 1.8; }
+  @media (max-width: 768px) {
+    .nav ul a { letter-spacing: -0.025em; }
+    .section h2, #delivery .dlv-head-simple h2 { line-height: 1.4; }
+    .floating-phone-number { letter-spacing: 0; }
+  }
+</style>
 </head>
 
 <body class="bg-white text-zinc-900 antialiased min-h-screen flex flex-col">
